@@ -5,12 +5,20 @@
       "framework": "nextjs",
       "installCommand": "npm ci --prefix ../..",
       "buildCommand": "npm run build --workspace @epl/web --prefix ../..",
-      "outputDirectory": ".next"
+      "outputDirectory": ".next",
+      "bindings": [
+        {
+          "type": "service",
+          "service": "api",
+          "format": "url",
+          "env": "API_INTERNAL_URL"
+        }
+      ]
     },
     "api": {
       "root": ".",
       "runtime": "container",
-      "entrypoint": "Dockerfile.api"
+      "entrypoint": "apps/api/src/Epl.Api/Dockerfile"
     }
   },
   "rewrites": [
